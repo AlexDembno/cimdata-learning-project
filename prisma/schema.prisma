@@ -13,3 +13,91 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum Period {
+  DAILY
+  WEEKLY
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  name      String?
+  household Household?
+  createdAt DateTime   @default(now())
+}
+
+model Household {
+  id        String   @id @default(cuid())
+  name      String
+  ownerId   String   @unique
+  owner     User     @relation(fields: [ownerId], references: [id])
+  children  Child[]
+  habits    Habit[]
+  createdAt DateTime @default(now())
+}
+
+model Child {
+  id          String            @id @default(cuid())
+  householdId String
+  name        String
+  avatar      String?
+  household   Household         @relation(fields: [householdId], references: [id])
+  assignments HabitAssignment[]
+  logs        HabitLog[]
+  points      Int               @default(0)
+  createdAt   DateTime          @default(now())
+
+  @@index([householdId])
+}
+
+model Habit {
+  id          String            @id @default(cuid())
+  householdId String
+  title       String
+  slug        String
+  period      Period
+  points      Int               @default(1)
+  maxPerDay   Int               @default(1)
+  icon        String?
+  household   Household         @relation(fields: [householdId], references: [id])
+  assignments HabitAssignment[]
+  logs        HabitLog[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@unique([householdId, slug])
+  @@index([householdId])
+}
+
+model HabitAssignment {
+  id      String  @id @default(cuid())
+  childId String
+  habitId String
+  active  Boolean @default(true)
+
+  child Child @relation(fields: [childId], references: [id], onDelete: Cascade)
+  habit Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([childId, habitId])
+  @@index([childId, active])
+  @@index([habitId, active])
+}
+
+model HabitLog {
+  id          String   @id @default(cuid())
+  childId     String
+  habitId     String
+  performedAt DateTime @default(now())
+  value       Int      @default(1)
+
+  child     Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  habit     Habit    @relation(fields: [habitId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([childId, habitId, performedAt])
+  @@index([habitId, performedAt])
+}
