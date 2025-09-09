@@ -5,10 +5,11 @@ export type GitHubUser = {
 };
 
 declare module 'next-auth' {
-	/**
-	 * Returned by `useSession`, `auth`, contains information about the active session.
-	 */
 	interface Session {
-		user: GitHubUser;
+		user: {
+			id: string;
+			email: string;
+			name?: string | null;
+		};
 	}
 }

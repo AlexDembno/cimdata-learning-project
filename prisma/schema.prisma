@@ -20,18 +20,10 @@ enum Period {
 }
 
 model User {
-  id        String     @id @default(cuid())
-  email     String     @unique
-  name      String?
-  household Household?
-  createdAt DateTime   @default(now())
-}
-
-model Household {
   id        String   @id @default(cuid())
-  name      String
-  ownerId   String   @unique
-  owner     User     @relation(fields: [ownerId], references: [id])
+  email     String   @unique
+  name      String?
+  passwordHash String?
   children  Child[]
   habits    Habit[]
   createdAt DateTime @default(now())
@@ -39,35 +31,36 @@ model Household {
 
 model Child {
   id          String            @id @default(cuid())
-  householdId String
+  userId      String
   name        String
   avatar      String?
-  household   Household         @relation(fields: [householdId], references: [id])
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   assignments HabitAssignment[]
   logs        HabitLog[]
   points      Int               @default(0)
+  pinHash     String?
   createdAt   DateTime          @default(now())
 
-  @@index([householdId])
+  @@index([userId])
 }
 
 model Habit {
   id          String            @id @default(cuid())
-  householdId String
+  userId      String
   title       String
   slug        String
   period      Period
   points      Int               @default(1)
   maxPerDay   Int               @default(1)
   icon        String?
-  household   Household         @relation(fields: [householdId], references: [id])
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   assignments HabitAssignment[]
   logs        HabitLog[]
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
 
-  @@unique([householdId, slug])
-  @@index([householdId])
+  @@unique([userId, slug])
+  @@index([userId])
 }
 
 model HabitAssignment {
