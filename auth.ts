@@ -1,3 +1,4 @@
+import 'server-only';
 import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import prisma from '@/lib/prisma';
@@ -10,6 +11,7 @@ const credentialsSchema = z.object({
 });
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+	secret: process.env.AUTH_SECRET, // ВАЖНО: тот же, что в middleware getToken
 	providers: [
 		Credentials({
 			name: 'Credentials',
@@ -22,7 +24,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 				if (!parsed.success) return null;
 
 				const { email, password } = parsed.data;
-
 				const user = await prisma.user.findUnique({ where: { email } });
 				if (!user?.passwordHash) return null;
 
@@ -41,6 +42,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 		},
 		async session({ session, token }) {
 			if (session.user && token.userId) {
+				// @ts-expect-error — расширяем тип user
 				session.user.id = token.userId;
 			}
 			return session;

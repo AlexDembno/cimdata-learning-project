@@ -1,17 +1,7 @@
-import { signIn } from '@/auth';
-import { FaGithub } from 'react-icons/fa';
+import React from 'react';
 
-export default function LogIn() {
-	return (
-		<form
-			action={async () => {
-				'use server';
-				await signIn();
-			}}
-		>
-			<button type="submit">
-				Anmelden mit GitHub <FaGithub />
-			</button>
-		</form>
-	);
+type Props = {};
+
+export default function LogIn({}: Props) {
+	return <div>LogIn</div>;
 }

@@ -1,35 +1,89 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
+import { getToken } from 'next-auth/jwt';
 import { jwtVerify } from 'jose';
-import { auth } from '@/auth';
 
-const secret = new TextEncoder().encode(process.env.JWT_SECRET || 'dev-secret');
+const kidSecret = new TextEncoder().encode(
+	process.env.JWT_SECRET ?? 'dev-secret'
+);
+const AUTH_SECRET = process.env.AUTH_SECRET;
 
-export async function middleware(req: Request) {
-	const url = new URL(req.url);
+const PUBLIC_PARENT = new Set<string>([
+	'/parent/login',
+	'/parent/registration',
+	'/parent/reset-password',
+]);
+const PUBLIC_KIDS = new Set<string>(['/kids/login', '/kids/reset-pin']);
 
-	if (url.pathname.startsWith('/kids')) {
-		const token = req.headers.get('cookie')?.match(/kid_token=([^;]+)/)?.[1];
-		if (!token) return NextResponse.redirect(new URL('/kids/login', req.url));
+export async function middleware(req: NextRequest) {
+	const { pathname, search } = req.nextUrl;
 
-		try {
-			const { payload } = await jwtVerify(token, secret);
-			if (payload.scope !== 'child') throw new Error('bad scope');
-			return NextResponse.next();
-		} catch {
-			return NextResponse.redirect(new URL('/kids/login', req.url));
-		}
+	if (
+		pathname.startsWith('/_next') ||
+		pathname.startsWith('/static') ||
+		pathname.startsWith('/assets') ||
+		pathname === '/favicon.ico' ||
+		/\.[\w]+$/.test(pathname)
+	) {
+		return NextResponse.next();
 	}
 
-	if (url.pathname.startsWith('/dashboard')) {
-		const session = await auth();
-		if (!session?.user?.id) {
-			return NextResponse.redirect(new URL('/login', req.url));
+	if (req.method === 'OPTIONS' || req.method === 'HEAD') {
+		return NextResponse.next();
+	}
+
+	if (pathname.startsWith('/kids')) {
+		if (PUBLIC_KIDS.has(pathname)) {
+			return NextResponse.next();
 		}
+
+		const token = req.cookies.get('kid_token')?.value;
+		if (!token) {
+			const url = req.nextUrl.clone();
+			url.pathname = '/kids/login';
+			url.searchParams.set('next', pathname + search);
+			return NextResponse.redirect(url);
+		}
+
+		try {
+			const { payload } = await jwtVerify(token, kidSecret, {
+				clockTolerance: 5,
+			});
+			if (payload.scope !== 'child') {
+				throw new Error('Invalid scope');
+			}
+		} catch {
+			const url = req.nextUrl.clone();
+			url.pathname = '/kids/login';
+			url.searchParams.set('next', pathname + search);
+			return NextResponse.redirect(url);
+		}
+
+		return NextResponse.next();
+	}
+
+	if (pathname.startsWith('/parent')) {
+		if (PUBLIC_PARENT.has(pathname)) {
+			return NextResponse.next();
+		}
+
+		const token = await getToken({
+			req,
+			secret: AUTH_SECRET,
+		});
+
+		if (!token) {
+			const url = req.nextUrl.clone();
+			url.pathname = '/parent/login';
+			url.searchParams.set('next', pathname + search);
+			return NextResponse.redirect(url);
+		}
+
+		return NextResponse.next();
 	}
 
 	return NextResponse.next();
 }
 
 export const config = {
-	matcher: ['/kids/:path*', '/dashboard/:path*'],
+	matcher: ['/kids/:path*', '/parent/:path*'],
 };
