@@ -16,7 +16,7 @@ import { auth } from '@/auth';
 // https://nextjs.org/docs/app/api-reference/functions/generate-metadata
 export const metadata: Metadata = {
 	title: 'Next',
-	description: 'Eine Next-Website',
+	description: 'Zeitplan für Kinder',
 	icons: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
 };
 
@@ -53,7 +53,6 @@ export default async function RootLayout({
 	children: ReactNode;
 }) {
 	const session = await auth();
-
 	const isLoggedIn = Boolean(session);
 
 	return (
@@ -64,7 +63,7 @@ export default async function RootLayout({
 			<body>
 				<div className="site-wrapper">
 					<Header isLoggedIn={isLoggedIn} />
-					<div className="site-content">{children}</div>
+					<div>{children}</div>
 					<Footer />
 				</div>
 			</body>

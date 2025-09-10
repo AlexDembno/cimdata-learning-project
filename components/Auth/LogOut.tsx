@@ -1,14 +1,12 @@
-import { signOut } from '@/auth';
+// components/Auth/LogOut.tsx
+'use client';
+
+import { logoutAction } from '@/app/serverActions/logout';
 
 export default function LogOut() {
 	return (
-		<form
-			action={async () => {
-				'use server';
-				await signOut();
-			}}
-		>
-			<button type="submit">Abmelden</button>
+		<form action={logoutAction}>
+			<button type="submit">Logout</button>
 		</form>
 	);
 }
