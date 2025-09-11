@@ -15,11 +15,11 @@ export default function Header({ isLoggedIn }: Props) {
 	return (
 		<header className="site-header">
 			{isHomePage ? (
-				<div className="site-header__title">
+				<div className="btn btn--primary">
 					<LogoContent />
 				</div>
 			) : (
-				<Link className="site-header__title" href="/">
+				<Link className="btn btn--primary" href="/">
 					<LogoContent />
 				</Link>
 			)}
@@ -32,7 +32,7 @@ export default function Header({ isLoggedIn }: Props) {
 function LogoContent() {
 	return (
 		<>
-			<GiCarambola /> Zeitplan
+			<GiCarambola className="icon" /> Zeitplan
 		</>
 	);
 }

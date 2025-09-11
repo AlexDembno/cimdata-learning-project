@@ -1,12 +1,13 @@
-// components/Auth/LogOut.tsx
 'use client';
 
 import { logoutAction } from '@/app/serverActions/logout';
 
-export default function LogOut() {
+export default function LogoutButton() {
 	return (
 		<form action={logoutAction}>
-			<button type="submit">Logout</button>
+			<button className="btn btn--primary" type="submit">
+				Logout
+			</button>
 		</form>
 	);
 }

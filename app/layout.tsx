@@ -12,6 +12,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { auth } from '@/auth';
 
+import Image from 'next/image';
+
 // https://nextjs.org/docs/app/building-your-application/optimizing/metadata
 // https://nextjs.org/docs/app/api-reference/functions/generate-metadata
 export const metadata: Metadata = {
@@ -62,8 +64,27 @@ export default async function RootLayout({
 		>
 			<body>
 				<div className="site-wrapper">
+					<div className="background-image">
+						<Image
+							src="/img/main.jpg"
+							alt="Background"
+							fill
+							priority
+							className="background-image__img"
+						/>
+					</div>
+					{/* <video
+						autoPlay
+						muted
+						loop
+						playsInline
+						className="main-videoBackground"
+					>
+						<source src="/video/kids.mp4" type="video/mp4" />
+						Your browser does not support video.
+					</video> */}
 					<Header isLoggedIn={isLoggedIn} />
-					<div>{children}</div>
+					<div className="main-wrapper">{children}</div>
 					<Footer />
 				</div>
 			</body>

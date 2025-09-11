@@ -1,20 +1,11 @@
 'use client';
-import { useToggle } from '@/hooks/useToggle';
-import { AnimatePresence, motion, stagger } from 'motion/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect } from 'react';
-import LogIn from './Auth/LogIn';
-import KidsLogIn from './Auth/KidsLogIn';
-import LogOut from './Auth/LogOut';
+import LogoutButton from '@/components/Auth/LogoutButton';
 
-/* 
-Barrierefreies Menü:
-https://inclusive-components.design/menus-menu-buttons/
-*/
 type LinkTarget = {
 	text: string;
-	url: `/${string}`; // String, der mit / beginnt
+	url: `/${string}`;
 	isPrivate?: boolean;
 };
 
@@ -32,15 +23,16 @@ export default function MainNavigation({ isLoggedIn }: Props) {
 	return (
 		<nav className="main-navigation">
 			{isLoggedIn ? (
-				<LogOut />
+				<LogoutButton />
 			) : (
 				linkTargets.map(({ text, url }) => (
 					<Link
 						key={url}
 						href={url}
-						className={`main-navigation__button ${
-							pathname === url ? 'main-navigation__button--active' : ''
+						className={`btn btn--primary ${
+							pathname === url ? 'btn--active' : ''
 						}`}
+						style={{ marginRight: '10px' }}
 					>
 						{text}
 					</Link>

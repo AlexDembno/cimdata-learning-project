@@ -1,0 +1,93 @@
+.login-main-container {
+	max-width: 420px;
+	margin: 4rem auto;
+	padding: 2rem;
+	border: 2px solid rgba(255, 255, 255, 0.3);
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.08);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	color: #ffffff;
+	text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+	backdrop-filter: blur(6px);
+}
+
+.login-main-container h1 {
+	margin-bottom: 1.5rem;
+	font-size: 1.8rem;
+	font-weight: bold;
+	text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.login-main-container form {
+	display: flex;
+	flex-direction: column;
+	gap: 1.2rem;
+}
+
+.login-main-container label {
+	display: flex;
+	flex-direction: column;
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+
+.login-main-container input,
+.login-main-container select {
+	padding: 0.7rem 1rem;
+	border-radius: 8px;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	background: rgba(255, 255, 255, 0.15);
+	color: #363333;
+	outline: none;
+	transition: border-color 0.2s, background 0.2s;
+}
+
+.login-main-container select option {
+	background: rgba(255, 255, 255, 0.15);
+	color: #121417;
+}
+
+.login-main-container input::placeholder {
+	color: rgba(255, 255, 255, 0.8);
+}
+
+.login-main-container input:focus {
+	border-color: #2ec4b6;
+	background: rgba(255, 255, 255, 0.25);
+}
+
+.login-main-container button[type='submit'] {
+	background: #2ec4b6;
+	color: #fff;
+	border: none;
+	padding: 0.7rem 1.2rem;
+	border-radius: 8px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background 0.2s, transform 0.1s;
+}
+
+.login-main-container button[type='submit']:hover {
+	background: #1fb5a7;
+}
+
+.login-main-container button[type='submit']:active {
+	transform: translateY(1px);
+}
+
+.login-main-container p {
+	margin-top: 1.5rem;
+	text-align: center;
+}
+
+.login-main-container a {
+	color: #ffd60a;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.login-main-container a:hover {
+	text-decoration: underline;
+}

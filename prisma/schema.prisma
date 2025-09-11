@@ -35,12 +35,11 @@ model Child {
   name        String
   avatar      String?
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  assignments HabitAssignment[]
   logs        HabitLog[]
   points      Int               @default(0)
   pinHash     String?
   createdAt   DateTime          @default(now())
-
+  habits      Habit[]
   @@index([userId])
 }
 
@@ -54,30 +53,13 @@ model Habit {
   maxPerDay   Int               @default(1)
   icon        String?
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  assignments HabitAssignment[]
   logs        HabitLog[]
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
+  children    Child[] 
 
   @@unique([userId, slug])
   @@index([userId])
-}
-
-model HabitAssignment {
-  id      String  @id @default(cuid())
-  childId String
-  habitId String
-  active  Boolean @default(true)
-
-  child Child @relation(fields: [childId], references: [id], onDelete: Cascade)
-  habit Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@unique([childId, habitId])
-  @@index([childId, active])
-  @@index([habitId, active])
 }
 
 model HabitLog {
