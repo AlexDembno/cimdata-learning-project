@@ -1,10 +1,6 @@
-/* Hier Komponenten importieren */
-@import './news.css';
-@import './shuffleText.css';
-@import './leaflet.css';
-@import './downshift.css';
-@import './location-finder.css';
-@import './newsletter-form.css';
-@import './shop.css';
-@import './events.css';
-@import './petition.css';
+@import './parent-login.css';
+@import './main-page.css';
+@import './kid-page.css';
+@import './buttons.css';
+@import './title.css';
+@import './skeleton.css';

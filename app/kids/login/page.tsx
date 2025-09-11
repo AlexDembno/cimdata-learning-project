@@ -1,34 +1,33 @@
-import { kidsLoginAction } from '@/app/serverActions/kidsLogin';
-import { redirect } from 'next/navigation';
+// app/kids/login/page.tsx
+import { signIn } from '@/auth';
 
-export default function KidsLoginPage() {
-	// Пример простого UX: после успешного сабмита делаем redirect.
-	// Если хочешь показывать ошибки на этой же странице — используй useActionState в клиентском компоненте.
+export default async function KidsLoginPage(props: {
+	searchParams: Promise<{ next?: string }>;
+}) {
+	const sp = await props.searchParams;
+	const nextRedirect = sp?.next ? decodeURIComponent(sp.next) : '/kids';
+
 	async function action(formData: FormData) {
 		'use server';
-		const res = await kidsLoginAction(formData);
-		if (res.ok) {
-			redirect('/kids');
-		} else {
-			redirect('/kids/login?error=' + res.error);
-		}
+		const childId = String(formData.get('childId') ?? '');
+		const pin = String(formData.get('pin') ?? '');
+		await signIn('child-pin', { childId, pin, redirectTo: nextRedirect });
 	}
 
 	return (
-		<main>
-			<h1>Kids Login</h1>
-			{/* childId можно сделать селектом детей вместо ручного ввода */}
+		<div className="login-main-container">
+			<h1 className="title-chip title-chip--secondary title-chip--center ">
+				Kids Login
+			</h1>
 			<form action={action}>
 				<label>
-					Child ID
-					<input name="childId" required />
+					Child ID <input name="childId" required />
 				</label>
 				<label>
-					PIN
-					<input name="pin" type="password" required />
+					PIN <input name="pin" type="password" required />
 				</label>
 				<button type="submit">Login</button>
 			</form>
-		</main>
+		</div>
 	);
 }

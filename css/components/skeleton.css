@@ -1,0 +1,57 @@
+@keyframes shimmer {
+	0% {
+		background-position: -200% 0;
+	}
+	100% {
+		background-position: 200% 0;
+	}
+}
+
+.skeleton {
+	position: relative;
+	overflow: hidden;
+}
+
+.skeleton .skeleton-line,
+.skeleton .skeleton-btn {
+	border-radius: 8px;
+	background: linear-gradient(
+		90deg,
+		rgba(255, 255, 255, 0.1) 0%,
+		rgba(255, 255, 255, 0.18) 20%,
+		rgba(255, 255, 255, 0.1) 40%
+	);
+	background-size: 200% 100%;
+	animation: shimmer 1.4s infinite;
+}
+
+.skeleton .skeleton-line {
+	height: 14px;
+	margin: 8px 0;
+}
+
+.skeleton .skeleton-btn {
+	height: 38px;
+	margin-top: 12px;
+}
+
+.habit-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 1rem;
+}
+.habit-card {
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.08);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+	padding: 1rem;
+}
+.kid-page {
+	max-width: 920px;
+	margin: 2rem auto;
+	padding: 0 1rem;
+	color: #fff;
+}

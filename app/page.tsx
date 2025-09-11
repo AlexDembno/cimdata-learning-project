@@ -1,25 +1,60 @@
-'use client';
+import Link from 'next/link';
 
-import { useState } from 'react';
-
-export default function Home() {
-	const [loading, setLoading] = useState(true);
-
+export default function HomePage() {
 	return (
-		<div className="main-wrapper">
-			{loading && <div className="video-skeleton" />}
+		<main className="login-main-container" style={{ maxWidth: 760 }}>
+			<h1 className="title-chip title-chip--primary title-chip--center title-chip--xl">
+				Familien-Habits
+			</h1>
 
-			<video
-				autoPlay
-				muted
-				loop
-				playsInline
-				className="main-videoBackground"
-				onCanPlay={() => setLoading(false)}
+			<p
+				style={{
+					opacity: 0.95,
+					margin: '0.75rem auto 0',
+					maxWidth: 760,
+					textAlign: 'center',
+				}}
 			>
-				<source src="/video/kids.mp4" type="video/mp4" />
-				Your browser does not support video.
-			</video>
-		</div>
+				Baue mit deinen Kindern spielerisch Routinen auf. Tägliche und
+				wöchentliche Aufgaben abhaken, Punkte sammeln und Fortschritte sehen –
+				alles in einer kinderfreundlichen Oberfläche.
+			</p>
+
+			<ul style={{ margin: '1rem auto 1.5rem', maxWidth: 760, opacity: 0.95 }}>
+				<li>Tägliche & wöchentliche Gewohnheiten (DAILY/WEEKLY)</li>
+				<li>
+					Punkte für erledigte Aufgaben – Motivation durch kleine Belohnungen
+				</li>
+				<li>Klare Ansicht für Kinder: „offen” vs. „erledigt”</li>
+				<li>Einfache Verwaltung für Eltern: Kinder & Habits anlegen</li>
+			</ul>
+
+			<div
+				style={{
+					display: 'flex',
+					gap: '0.75rem',
+					justifyContent: 'center',
+					flexWrap: 'wrap',
+				}}
+			>
+				<Link href="/parent" className="btn btn--primary btn--lg">
+					Zum Elternbereich
+				</Link>
+				<Link href="/kids" className="btn btn--primary btn--lg">
+					Zur Kinderansicht
+				</Link>
+			</div>
+
+			<p
+				style={{
+					marginTop: '1rem',
+					textAlign: 'center',
+					opacity: 0.7,
+					fontSize: '.9rem',
+				}}
+			>
+				Tipp: Wenn du noch kein Konto hast, registriere dich im Elternbereich.
+			</p>
+		</main>
 	);
 }

@@ -1,4 +1,3 @@
-// app/actions/register.ts
 'use server';
 
 import prisma from '@/lib/prisma';
@@ -18,18 +17,24 @@ export async function registerAction(formData: FormData) {
 		name: String(formData.get('name') ?? ''),
 	});
 
-	const existing = await prisma.user.findUnique({
-		where: { email: parsed.email },
-	});
-	if (existing) throw new Error('User already exists');
+	try {
+		const existing = await prisma.user.findUnique({
+			where: { email: parsed.email },
+		});
+		if (existing) throw new Error('User already exists');
 
-	const passwordHash = await bcrypt.hash(parsed.password, 10);
+		const passwordHash = await bcrypt.hash(parsed.password, 10);
 
-	await prisma.user.create({
-		data: {
-			email: parsed.email,
-			passwordHash,
-			name: parsed.name,
-		},
-	});
+		await prisma.user.create({
+			data: {
+				email: parsed.email,
+				passwordHash,
+				name: parsed.name,
+			},
+		});
+		return { ok: true };
+	} catch (error) {
+		console.error('Registration error:', error);
+		return { ok: false, error: 'Fehler bei der Registrierung' };
+	}
 }

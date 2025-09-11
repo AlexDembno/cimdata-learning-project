@@ -1,0 +1,135 @@
+.kid-page {
+	max-width: 920px;
+	margin: 2rem auto;
+	padding: 0 1rem;
+	color: #ffffff;
+	text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.kid-section {
+	margin: 2rem 0 1rem;
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+}
+.kid-section h4 {
+	font-size: 1.1rem;
+	margin: 0;
+}
+.kid-section .count {
+	font-size: 0.9rem;
+	opacity: 0.85;
+}
+
+.habit-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 1rem;
+}
+
+.habit-card {
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.08);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+	padding: 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	backdrop-filter: blur(6px);
+}
+
+.habit-card--done {
+	border-color: rgba(46, 196, 182, 0.6);
+	box-shadow: 0 8px 24px rgba(46, 196, 182, 0.25);
+}
+
+.habit-title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	font-weight: 700;
+}
+
+.badges {
+	display: flex;
+	gap: 0.4rem;
+	flex-wrap: wrap;
+}
+.badge {
+	padding: 0.25rem 0.5rem;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	background: rgba(255, 255, 255, 0.12);
+}
+.badge--daily {
+	border-color: rgba(255, 214, 10, 0.6);
+}
+.badge--weekly {
+	border-color: rgba(94, 129, 244, 0.6);
+}
+
+.habit-meta {
+	display: flex;
+	gap: 0.75rem;
+	font-size: 0.9rem;
+	opacity: 0.9;
+}
+
+.btn {
+	background: #2ec4b6;
+	color: #fff;
+	border: none;
+	padding: 0.6rem 0.9rem;
+	border-radius: 8px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background 0.2s, transform 0.1s, opacity 0.2s;
+}
+.btn:hover {
+	background: #1fb5a7;
+}
+.btn:active {
+	transform: translateY(1px);
+}
+.btn--ghost {
+	background: transparent;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.habit-actions form {
+	margin-top: 0.5rem;
+}
+
+.icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	background: rgba(255, 255, 255, 0.08);
+	color: #fff;
+	cursor: pointer;
+	transition: background 0.2s, border-color 0.2s, box-shadow 0.2s,
+		transform 0.1s;
+}
+.icon-btn:hover {
+	background: rgba(255, 255, 255, 0.16);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.icon-btn:active {
+	transform: translateY(1px);
+}
+.icon-btn--danger {
+	border-color: rgba(227, 83, 83, 0.6);
+}
+.icon-btn--danger:hover {
+	background: rgba(227, 83, 83, 0.18);
+	box-shadow: 0 6px 18px rgba(227, 83, 83, 0.25);
+}
