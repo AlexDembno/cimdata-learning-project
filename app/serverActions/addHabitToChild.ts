@@ -64,7 +64,7 @@ export async function createAndAssignHabit(
 				children: { connect: { id: childId } },
 			},
 		});
-		return { success: true, message: `«${title}» добавлена ребёнку` };
+		return { success: true, message: `«${title}» add to kid` };
 	} catch (e: any) {
 		if (e?.code === 'P2002') {
 			slug = (slug + '-' + Math.random().toString(36).slice(2, 6)).slice(0, 60);
@@ -80,7 +80,7 @@ export async function createAndAssignHabit(
 					children: { connect: { id: childId } },
 				},
 			});
-			return { success: true, message: `«${title}» добавлена ребёнку` };
+			return { success: true, message: `«${title}» add to kid` };
 		}
 		console.error(e);
 		return { success: false, error: 'Server error' };

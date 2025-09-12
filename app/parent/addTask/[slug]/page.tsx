@@ -5,12 +5,17 @@ import { AddHabitForm } from '@/components/AddHabitForm/AddHabitForm';
 import Link from 'next/link';
 import { revalidatePath } from 'next/cache';
 
+// type Props = {
+// 	params: { slug: string };
+// };
+
 type Props = {
-	params: { slug: string };
+	params: Promise<{ slug: string }>;
 };
 
 export default async function SingleKidPage({ params }: Props) {
-	const { slug } = params;
+	const slug = (await params).slug;
+	// const { slug } = params; ohne await ts fehler
 
 	const session = await auth();
 	const userId = session?.user?.id;
