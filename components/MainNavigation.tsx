@@ -29,9 +29,7 @@ export default function MainNavigation({ isLoggedIn }: Props) {
 					<Link
 						key={url}
 						href={url}
-						className={`btn btn--primary ${
-							pathname === url ? 'btn--active' : ''
-						}`}
+						className={`btn btn--primary ${pathname === url ? 'active' : ''}`}
 						style={{ marginRight: '10px' }}
 					>
 						{text}

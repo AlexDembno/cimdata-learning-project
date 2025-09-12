@@ -1,5 +1,6 @@
 import 'server-only';
 import NextAuth from 'next-auth';
+import type { User as NextAuthUser } from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import prisma from '@/lib/prisma';
 import bcrypt from 'bcryptjs';
@@ -24,6 +25,22 @@ declare module 'next-auth' {
 			name?: string | null;
 		};
 	}
+
+	interface User {
+		id: string;
+		role: 'parent' | 'child';
+		email?: string | null;
+		name?: string | null;
+		emailVerified?: Date | null;
+	}
+}
+declare module 'next-auth/jwt' {
+	interface JWT {
+		sub?: string;
+		role?: 'parent' | 'child';
+		email?: string | null;
+		name?: string | null;
+	}
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -39,7 +56,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 				email: { label: 'Email', type: 'text' },
 				password: { label: 'Password', type: 'password' },
 			},
-			async authorize(raw) {
+			async authorize(raw): Promise<NextAuthUser | null> {
 				const parsed = parentSchema.safeParse(raw);
 				if (!parsed.success) return null;
 
@@ -55,6 +72,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 					role: 'parent' as const,
 					email: user.email,
 					name: user.name ?? null,
+					emailVerified: null,
 				};
 			},
 		}),
@@ -66,7 +84,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 				childId: { label: 'Child ID', type: 'text' },
 				pin: { label: 'PIN', type: 'password' },
 			},
-			async authorize(raw) {
+			async authorize(raw): Promise<NextAuthUser | null> {
 				const parsed = childSchema.safeParse(raw);
 				if (!parsed.success) return null;
 
@@ -82,6 +100,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 					role: 'child' as const,
 					email: null,
 					name: child.name ?? null,
+					emailVerified: null,
 				};
 			},
 		}),
@@ -89,18 +108,20 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
 	callbacks: {
 		async jwt({ token, user }) {
-			if (user?.id) token.sub = String(user.id);
-			if (user && 'role' in user) (token as any).role = (user as any).role;
-			if (user && 'email' in user) token.email = (user as any).email ?? null;
-			if (user && 'name' in user) token.name = (user as any).name ?? null;
+			if (user) {
+				token.sub = user.id;
+				token.role = user.role;
+				token.email = user.email ?? null;
+				token.name = user.name ?? null;
+			}
 			return token;
 		},
 		async session({ session, token }) {
 			session.user = {
 				id: String(token.sub),
-				role: (token as any).role,
-				email: (token as any).email ?? null,
-				name: (token as any).name ?? null,
+				role: (token.role ?? 'parent') as 'parent' | 'child',
+				email: token.email ?? null,
+				name: token.name ?? null,
 			};
 			return session;
 		},

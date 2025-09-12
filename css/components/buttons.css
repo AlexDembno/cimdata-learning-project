@@ -39,6 +39,7 @@
 }
 .btn--primary:hover {
 	background: #1fb5a7;
+	color: #fff;
 }
 
 .btn--secondary {

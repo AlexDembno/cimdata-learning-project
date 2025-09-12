@@ -1,3 +1,4 @@
+import { auth } from '@/auth';
 import Link from 'next/link';
 import React from 'react';
 
@@ -17,23 +18,27 @@ export default async function ParentLayout({
 }: {
 	children: React.ReactNode;
 }) {
+	const session = await auth();
+	const isLoggedIn = Boolean(session);
 	return (
 		<div>
-			<div
-				style={{
-					display: 'flex',
-					justifyContent: 'center',
-					gap: '20px',
-					marginBottom: '20px',
-					marginTop: '20px',
-				}}
-			>
-				{linkTargets.map(({ text, url }) => (
-					<Link className="btn btn--secondary" key={url} href={url}>
-						{text}
-					</Link>
-				))}
-			</div>
+			{isLoggedIn && (
+				<div
+					style={{
+						display: 'flex',
+						justifyContent: 'center',
+						gap: '20px',
+						marginBottom: '20px',
+						marginTop: '20px',
+					}}
+				>
+					{linkTargets.map(({ text, url }) => (
+						<Link className="btn btn--secondary" key={url} href={url}>
+							{text}
+						</Link>
+					))}
+				</div>
+			)}
 			{children}
 		</div>
 	);
